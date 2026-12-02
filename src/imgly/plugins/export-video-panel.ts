@@ -157,10 +157,13 @@ export const ExportVideoPanelPlugin = (
           variant: 'regular',
           label: 'video-export.export-video',
           onClick: () => {
-            if (cesdk.ui.isPanelOpen('//ly.img.panel/video-export')) {
-              cesdk.ui.closePanel('//ly.img.panel/video-export');
+            if (
+              cesdk.panels.getState('//ly.img.panel/video-export').status !==
+              'closed'
+            ) {
+              cesdk.panels.close('//ly.img.panel/video-export');
             } else {
-              cesdk.ui.openPanel('//ly.img.panel/video-export');
+              cesdk.panels.open('//ly.img.panel/video-export');
             }
           }
         });
@@ -169,7 +172,7 @@ export const ExportVideoPanelPlugin = (
     // On active scene change, close the panel
     // This also ensures that custom values formats are reset when switching scenes
     cesdk.engine.scene.onActiveChanged(() => {
-      cesdk.ui.closePanel('//ly.img.panel/video-export');
+      cesdk.panels.close('//ly.img.panel/video-export');
     });
 
     cesdk.ui.registerPanel(
@@ -344,10 +347,11 @@ export const ExportVideoPanelPlugin = (
       }
     );
 
-    cesdk.ui.setPanelPosition(
-      '//ly.img.panel/video-export',
-      'right' as 'left' | 'right'
-    );
+    cesdk.panels.configure('//ly.img.panel/video-export', {
+      // A function picks the slot per layout; 'compact' is a phone-sized editor
+      slot: ({ layout }) =>
+        layout === 'compact' ? 'ly.img.panels.bottom' : 'ly.img.panels.end'
+    });
 
     // Insert to navigation bar
     cesdk.ui.insertOrderComponent(

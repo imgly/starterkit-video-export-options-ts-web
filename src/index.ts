@@ -41,7 +41,7 @@ CreativeEditorSDK.create('#cesdk_container', config)
     );
 
     // Open panel
-    cesdk.ui.openPanel('//ly.img.panel/video-export');
+    cesdk.panels.open('//ly.img.panel/video-export');
   })
   .catch((error) => {
     // eslint-disable-next-line no-console
